@@ -1,0 +1,62 @@
+#include <iostream>
+#include <windows.h>
+#include <vector>
+#include <string>
+using namespace std;
+
+
+int main() {
+
+    vector<vector<int>> nums = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+
+    int count{};
+
+    while(count<=15) {
+        for(int i=0; i<nums.size(); i++) {
+            for(int j=0; j<nums.front().size(); j++) {
+
+                int original = nums.at(i).at(j);
+                nums.at(i).at(j) = 0;
+
+                for(int a=0; a<nums.size(); a++) {
+                    for(int b=0; b<nums.front().size(); b++) {
+                        cout<<nums.at(a).at(b)<< " ";
+                    }
+                    cout << "\n";
+                }
+            
+                Sleep(300);
+                system("cls");
+                nums.at(i).at(j) = original;
+            }
+        }
+        count++;
+    }
+    return 0;
+}
+
+
+/*
+int main() {
+
+    std::vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+    int count{};
+
+    while(count<=15) {
+        count++;
+        for(int i=0; i<nums.size(); i++) {
+            Sleep(500);
+            std::cout<<nums.at(i) << " ";
+        }
+        std::system("cls");
+    }
+    
+
+    return 0;
+}
+*/
